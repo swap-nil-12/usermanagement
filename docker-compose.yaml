@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  mysql-db:
+    image: mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root@123
+      MYSQL_DATABASE: userdb
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - user-network
+
+  usermanagement-application:
+    image: usermanagement-application-image:latest
+    container_name: usermanagement-application-image
+    depends_on:
+      - mysql-db
+    ports:
+      - "8082:8081"
+    networks:
+      - user-network
+
+volumes:
+     mysql-data:
+networks:
+     user-network:
+       driver: bridge
+
